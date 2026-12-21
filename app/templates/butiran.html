@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block tajuk %}{{ p.nama }}{% endblock %}
+{% block kandungan %}
+{% from "_hati.html" import hati with context %}
+<p><a href="{{ url_for('katalog.katalog') }}">&larr; Kembali ke katalog</a></p>
+<div class="butiran">
+  <div class="gambar besar">
+    {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">
+    {% else %}Tiada imej{% endif %}
+  </div>
+  <div>
+    <div class="tajuk-baris">
+      <h1>{{ p.nama }}</h1>
+      <span class="harga">RM{{ '%.2f'|format(p.harga) }}</span>
+      {{ hati(p, fav_ids, request.path) }}
+    </div>
+    <p style="margin:8px 0">
+      <span class="{{ 'ada' if p.jumlah_stok > 0 else 'habis' }}">{{ 'Ada stok' if p.jumlah_stok > 0 else 'Habis stok' }}</span>
+    </p>
+    <p class="nt">Kategori: {{ p.kategori.namaKategori }} &middot; Warna: {{ (p.warnaUtama or '-')|capitalize }}</p>
+    <p>{% for t in p.tag %}<span class="tag">{{ t.namaTag }}</span>{% endfor %}</p>
+
+    <div class="seksyen">Saiz</div>
+    {% if p.stok %}
+    <div class="saiz-baris">
+      {% for s in p.stok %}
+      <span class="sz {{ '' if s.kuantiti > 0 else 'off' }}">{{ s.saiz }}<small>{{ s.warna }}</small></span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="nt">Tiada rekod stok.</p>
+    {% endif %}
+
+    <div class="lokasi">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      {% if p.lorong %}Lokasi: Lorong {{ p.lorong }}{% else %}Lokasi belum direkodkan. Sila rujuk kakitangan kedai.{% endif %}
+    </div>
+
+    <p class="nt" style="margin-top:14px">{{ p.penerangan or '' }}</p>
+  </div>
+</div>
+{% endblock %}

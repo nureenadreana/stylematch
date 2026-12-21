@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block tajuk %}Cadangan Pakaian{% endblock %}
+{% block kandungan %}
+<h1>Cadangan Pakaian</h1>
+<p class="nt">Sahkan majlis dan bajet anda. Cadangan dijana daripada produk yang ada stok
+  di kedai, berdasarkan gaya pilihan dalam profil anda. Semua cadangan hanyalah pilihan yang boleh anda terima atau ubah.</p>
+<form method="post" class="borang">
+  <div class="baris2">
+    <label>Gaya
+      <select name="gaya"><option value="">-- Tiada --</option>
+        {% for g in gaya_list %}
+        <option value="{{ g.namaTag }}" {% if nilai.gaya == g.namaTag %}selected{% endif %}>{{ g.namaTag|capitalize }}</option>
+        {% endfor %}
+      </select></label>
+    <label>Majlis
+      <select name="majlis"><option value="">-- Tiada --</option>
+        {% for m in majlis_list %}
+        <option value="{{ m.namaTag }}" {% if nilai.majlis == m.namaTag %}selected{% endif %}>{{ m.namaTag|capitalize }}</option>
+        {% endfor %}
+      </select></label>
+    <label>Bajet (RM)
+      <input type="number" step="0.01" name="bajet" value="{{ nilai.bajet }}" required></label>
+  </div>
+  <p class="nt">{% if profil.paletMusim %}Palet musim: {{ profil.paletMusim }}.
+    {% else %}Palet musim tidak dipilih, jadi cadangan dijana tanpa ciri palet.{% endif %}
+    <a href="{{ url_for('profil.urus_profil') }}">Ubah profil</a></p>
+  <button type="submit">Dapatkan Cadangan</button>
+</form>
+
+{% if hasil %}
+  {% if hasil.status == 'profil_kurang' %}
+  <p class="mesej ralat" style="margin-top:20px">Maklumat belum mencukupi. Pilih sekurang-kurangnya satu gaya atau majlis di atas. <a href="{{ url_for('profil.urus_profil') }}">profil</a>.</p>
+
+  {% elif hasil.status == 'tiada_produk' %}
+  <p class="mesej ralat" style="margin-top:20px">Tiada produk sesuai dalam bajet RM{{ '%.0f'|format(hasil.bajet) }}.
+    Cuba tukar majlis atau tambah bajet.</p>
+
+  {% else %}
+    <h2 style="margin-top:28px">Gabungan Teratas</h2>
+    {% if hasil.gabungan %}
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      {% for g in hasil.gabungan %}
+      <div class="gab">
+        <div class="gab-item">
+          {% for p in g.item %}
+          {% if not loop.first %}<b class="tambah">+</b>{% endif %}
+          <a class="kad-pautan" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
+            <div class="gambar kecil">
+              {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">{% else %}Tiada imej{% endif %}
+            </div>
+            <div style="font-size:12px;font-weight:500;margin-top:4px">{{ p.nama }}</div>
+            <div class="harga" style="font-size:12.5px">RM{{ '%.0f'|format(p.harga) }}</div>
+          </a>
+          {% endfor %}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <b style="font-size:13.5px">Jumlah: RM{{ '%.0f'|format(g.jumlah) }}</b>
+          <span class="ada">Dalam bajet RM{{ '%.0f'|format(hasil.bajet) }}</span>
+        </div>
+        {% if g.warna_serasi %}<p class="nt" style="margin:8px 0 0">Warna item ini serasi.</p>{% endif %}
+        {% if g.skor_ml is not none %}<p class="nt" style="margin:4px 0 0">Keserasian padanan (ML): <b>{{ '%.0f'|format(g.skor_ml * 100) }}%</b></p>{% endif %}
+        <progress class="bar" value="{{ [g.skor, 1]|min }}" max="1" style="margin-top:8px" aria-label="Skor gabungan"></progress>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="mesej ralat">Tiada gabungan dalam bajet RM{{ '%.0f'|format(hasil.bajet) }}.
+      Cuba tambah bajet untuk melihat gabungan atasan dan bawahan.</p>
+    {% endif %}
+
+    <h2 style="margin-top:28px">Produk Dicadangkan</h2>
+    <div class="grid">
+      {% for r in hasil.produk[:8] %}
+      {% set p = r.produk %}
+      <a class="kad" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
+        <div class="gambar">
+          {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">{% else %}Tiada imej{% endif %}
+        </div>
+        <h3>{{ p.nama }}</h3>
+        <p class="harga">RM{{ '%.0f'|format(p.harga) }}</p>
+        <progress class="bar" value="{{ [r.skor, 1]|min }}" max="1" aria-label="Skor produk"></progress>
+        {% if r.saiz %}
+        <p class="nt" style="margin:8px 4px 0">Saiz dicadangkan: <b>{{ r.saiz[0] }}</b>{% if not r.saiz[1] %} (stok saiz ini habis){% endif %}</p>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    <p class="nt" style="margin-top:14px">Cadangan saiz hanyalah panduan berdasarkan ketinggian dan berat dalam profil.
+      Keputusan akhir kekal pada anda.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

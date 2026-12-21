@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block tajuk %}Urus Produk{% endblock %}
+{% block kandungan %}
+<h1>Urus Produk dan Stok</h1>
+<p><a class="btn" href="{{ url_for('admin.produk_baru') }}">+ Tambah produk</a>
+   <a href="{{ url_for('admin.urus_kategori') }}">Urus kategori</a></p>
+<div class="skrol">
+<table class="jadual">
+  <tr><th>Nama</th><th>Kategori</th><th>Harga (RM)</th><th>Jumlah stok</th><th>Lorong</th><th>Tindakan</th></tr>
+  {% for p in produk %}
+  <tr>
+    <td>{{ p.nama }}</td>
+    <td>{{ p.kategori.namaKategori }}</td>
+    <td>{{ '%.2f'|format(p.harga) }}</td>
+    <td>{{ p.jumlah_stok }}</td>
+    <td>{{ p.lorong or '-' }}</td>
+    <td>
+      <a href="{{ url_for('admin.produk_edit', id_produk=p.idProduk) }}">Sunting</a>
+      <form method="post" action="{{ url_for('admin.produk_padam', id_produk=p.idProduk) }}"
+            onsubmit="return confirm('Padam produk ini?');" style="display:inline">
+        <button type="submit">Padam</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Tiada produk.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

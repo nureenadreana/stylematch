@@ -1,0 +1,39 @@
+{% extends "base.html" %} {% block tajuk %}Daftar Akaun{% endblock %} {% block
+kandungan %}
+<div class="tengah">
+  <h1>Daftar Akaun</h1>
+  <form method="post" class="borang">
+    <label
+      >Nama <input type="text" name="nama" placeholder="Nama penuh" required
+    /></label>
+    <label
+      >E-mel
+      <input type="email" name="emel" placeholder="nama@contoh.com" required
+    /></label>
+    <label>Kata laluan
+      <input type="password" name="kata_laluan" required minlength="8"
+             pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+             title="Minimum 8 aksara, termasuk huruf besar, huruf kecil, nombor dan simbol"></label>
+    <p class="nt" style="margin:4px 0 0">Minimum 8 aksara, dengan huruf besar, huruf kecil, nombor dan simbol.</p>
+    {% if adalah_admin %}
+    <label
+      >Peranan
+      <select name="peranan">
+        <option value="Pelanggan">Pelanggan</option>
+        <option value="Pentadbir">Pentadbir</option>
+      </select></label
+    >
+    {% endif %}
+    <p class="notis">
+      Notis privasi: StyleMatch hanya mengumpul data yang diperlukan untuk akaun
+      dan pengesyoran, dan dikendalikan mengikut Akta Perlindungan Data Peribadi
+      2010.
+    </p>
+    <label class="setuju"
+      ><input type="checkbox" name="setuju" required />
+      <span class="nt">Saya bersetuju dengan notis privasi</span></label
+    >
+    <button type="submit">Daftar</button>
+  </form>
+</div>
+{% endblock %}

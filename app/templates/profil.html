@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block tajuk %}Profil{% endblock %}
+{% block kandungan %}
+<h1>Profil dan Pilihan</h1>
+<p class="nt">Maklumat ini digunakan untuk cadangan saiz dan bajet.
+  Anda boleh mengosongkan mana-mana medan. Data peribadi hanya disimpan dengan persetujuan anda.</p>
+<form method="post" class="borang profil-kad">
+  <div class="baris2">
+    <label>Ketinggian (cm)
+      <input type="number" step="0.1" name="ketinggian"
+             value="{{ profil.ketinggian if profil and profil.ketinggian is not none else '' }}"></label>
+    <label>Berat (kg)
+      <input type="number" step="0.1" name="berat"
+             value="{{ profil.berat if profil and profil.berat is not none else '' }}"></label>
+  </div>
+  <label>Bajet (RM)
+    <input type="number" step="0.01" name="bajet"
+           value="{{ profil.bajet if profil and profil.bajet is not none else '' }}"></label>
+  {% if profil %}
+  <div class="palet-seksyen">
+  <a href="{{ url_for('profil.pilih_palet') }}" class="palet-baris">
+    <span class="palet-info">
+      <span class="palet-label">Palet Warna Musim</span>
+      <small>Panduan pilihan warna pakaian</small>
+    </span>
+    <span class="palet-kanan">
+      {% if profil and profil.paletMusim %}
+        <span class="palet-pill">{{ profil.paletMusim }}</span>
+      {% else %}
+        <span class="palet-pill kosong">Belum dipilih</span>
+      {% endif %}
+      <span class="palet-anak" aria-hidden="true">&rsaquo;</span>
+    </span>
+  </a>
+</div>
+  {% endif %}
+  <label class="setuju"><input type="checkbox" name="setuju" {% if profil and profil.persetujuan %}checked{% endif %}>
+    <span class="nt">Saya bersetuju data peribadi di atas disimpan</span></label>
+  <button type="submit">Simpan</button>
+</form>
+{% endblock %}

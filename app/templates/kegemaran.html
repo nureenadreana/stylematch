@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block tajuk %}Kegemaran{% endblock %}
+{% block kandungan %}
+{% from "_hati.html" import hati with context %}
+<h1>Kegemaran</h1>
+{% if senarai %}
+<div class="grid">
+  {% for k, p in senarai %}
+  <div class="kad">
+    <span class="lencana {{ 'ada' if p.jumlah_stok > 0 else 'habis' }}">{{ 'Ada stok' if p.jumlah_stok > 0 else 'Habis stok' }}</span>
+    <a class="kad-pautan" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
+      <div class="gambar">
+        {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">
+        {% else %}Tiada imej{% endif %}
+      </div>
+      <h3>{{ p.nama }}</h3>
+      <p class="harga">RM{{ '%.0f'|format(p.harga) }}</p>
+    </a>
+    <form method="post" action="{{ url_for('kegemaran.buang', id_produk=p.idProduk) }}" style="margin:6px 4px 4px">
+      <input type="hidden" name="balik" value="/kegemaran">
+      <button type="submit" class="btn o kecil" style="width:100%">Buang</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="nt">Tiada produk kegemaran. <a href="{{ url_for('katalog.katalog') }}">Layari katalog</a>.</p>
+{% endif %}
+{% endblock %}

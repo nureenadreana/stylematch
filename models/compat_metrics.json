@@ -1,0 +1,38 @@
+{
+  "train_pairs": 14750,
+  "test_pairs": 3622,
+  "accuracy": 0.5768,
+  "precision": 0.5843,
+  "recall": 0.5318,
+  "f1_score": 0.5568,
+  "roc_auc": 0.6075,
+  "confusion_matrix": [
+    [
+      1126,
+      685
+    ],
+    [
+      848,
+      963
+    ]
+  ],
+  "top_10_warna_pairs": {
+    "warna_pair_brown__brown": 0.9031,
+    "warna_pair_beige__brown": 0.693,
+    "warna_pair_green__purple": 0.6132,
+    "warna_pair_brown__green": 0.595,
+    "warna_pair_pink__purple": 0.5641,
+    "warna_pair_beige__yellow": 0.5379,
+    "warna_pair_brown__orange": 0.5281,
+    "warna_pair_green__green": 0.5104,
+    "warna_pair_orange__orange": 0.4743,
+    "warna_pair_orange__red": 0.3983
+  },
+  "bottom_5_warna_pairs": {
+    "warna_pair_brown__grey": -0.5547,
+    "warna_pair_red__yellow": -0.648,
+    "warna_pair_white__white": -0.6944,
+    "warna_pair_brown__red": -0.7073,
+    "warna_pair_green__red": -0.8
+  }
+}

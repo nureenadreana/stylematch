@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block tajuk %}Urus Kategori{% endblock %}
+{% block kandungan %}
+<h1>Urus Kategori</h1>
+<p><a href="{{ url_for('admin.senarai_produk') }}">&larr; Kembali ke produk</a></p>
+<table class="jadual">
+  <tr><th>Nama</th><th>Jenis</th><th>Bil. produk</th><th></th></tr>
+  {% for k in kategori_list %}
+  <tr>
+    <td>{{ k.namaKategori }}</td><td>{{ k.jenisPakaian }}</td><td>{{ k.produk|length }}</td>
+    <td>
+      <form method="post" action="{{ url_for('admin.kategori_padam', id_kat=k.idKategori) }}"
+            onsubmit="return confirm('Padam kategori ini?');">
+        <button type="submit">Padam</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>Tambah kategori</h3>
+<form method="post" class="borang">
+  <label>Nama <input type="text" name="nama" required></label>
+  <label>Jenis pakaian
+    <select name="jenis">
+      {% for j in jenis_list %}<option value="{{ j }}">{{ j }}</option>{% endfor %}
+    </select></label>
+  <button type="submit">Tambah</button>
+</form>
+{% endblock %}

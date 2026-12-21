@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block tajuk %}Laman Utama{% endblock %} {% block
+kandungan %} {% if current_user.is_authenticated %}
+<h1>Selamat datang, {{ current_user.nama }}</h1>
+<div class="kad-borang" style="max-width:none">
+  <div class="hero">
+    <div>
+      <div style="font-weight:600;font-size:16px">Cadangan Pakaian</div>
+      <p class="nt">Cadangan pakaian dan gabungan mengikut gaya, majlis dan bajet anda.</p>
+    </div>
+    {% if current_user.peranan == 'Pelanggan' %}
+    <a class="btn kecil" href="{{ url_for('cadangan.cadangan') }}">Mula Sekarang</a>
+    {% else %}
+    <a class="btn kecil o" href="{{ url_for('katalog.katalog') }}">Layari Katalog</a>
+    {% endif %}
+  </div>
+</div>
+<div class="pautan-grid">
+  <a class="pautan" href="{{ url_for('katalog.katalog') }}"><b>Katalog</b></a>
+  {% if current_user.peranan == 'Pelanggan' %}
+  <a class="pautan" href="{{ url_for('profil.urus_profil') }}"><b>Profil</b></a>
+  {% endif %}
+</div>
+{% else %}
+<div class="tengah">
+  <div class="logo-besar">StyleMatch</div>
+  <p class="nt" style="text-align: center">
+    Sistem pengesyoran pakaian peribadi dan beli-belah pintar.
+  </p>
+  <p style="text-align: center">
+    <a class="btn" href="{{ url_for('auth.log_masuk') }}">Log Masuk</a>
+  </p>
+</div>
+{% endif %} {% endblock %}

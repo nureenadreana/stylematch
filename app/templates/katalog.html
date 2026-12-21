@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block tajuk %}Katalog{% endblock %}
+{% block kandungan %}
+{% from "_hati.html" import hati with context %}
+<h1>Katalog</h1>
+<form method="get" class="tapis">
+  <input type="text" name="q" placeholder="Cari produk" value="{{ q }}" style="flex:1;min-width:180px">
+  <select name="kategori"><option value="">Kategori</option>
+    {% for k in kategori_list %}
+    <option value="{{ k.idKategori }}" {% if k.idKategori == id_kat %}selected{% endif %}>{{ k.namaKategori }}</option>
+    {% endfor %}
+  </select>
+  <select name="saiz"><option value="">Saiz</option>
+    {% for s in saiz_list %}<option value="{{ s }}" {% if s == saiz %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <select name="warna"><option value="">Warna</option>
+    {% for w in warna_list %}<option value="{{ w }}" {% if w == warna %}selected{% endif %}>{{ w|capitalize }}</option>{% endfor %}
+  </select>
+  <select name="gaya"><option value="">Gaya</option>
+    {% for g in gaya_list %}<option value="{{ g.idTag }}" {% if g.idTag == id_gaya %}selected{% endif %}>{{ g.namaTag|capitalize }}</option>{% endfor %}
+  </select>
+  <input type="number" name="harga_min" placeholder="Harga min" style="width:110px" value="{{ harga_min if harga_min is not none else '' }}">
+  <input type="number" name="harga_max" placeholder="Harga maks" style="width:110px" value="{{ harga_max if harga_max is not none else '' }}">
+  <button type="submit" class="kecil">Cari</button>
+  <a href="{{ url_for('katalog.katalog') }}" class="nt">Tetapkan semula</a>
+</form>
+
+{% if produk %}
+<div class="grid">
+  {% for p in produk %}
+  <div class="kad">
+    <span class="lencana {{ 'ada' if p.jumlah_stok > 0 else 'habis' }}">{{ 'Ada stok' if p.jumlah_stok > 0 else 'Habis stok' }}</span>
+    {{ hati(p, fav_ids, request.full_path) }}
+    <a class="kad-pautan" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
+      <div class="gambar">
+        {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">
+        {% else %}Tiada imej{% endif %}
+      </div>
+      <h3>{{ p.nama }}</h3>
+      <p class="harga">RM{{ '%.0f'|format(p.harga) }}</p>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="nt">Tiada produk sepadan. <a href="{{ url_for('katalog.katalog') }}">Tetapkan semula penapis</a>.</p>
+{% endif %}
+{% endblock %}

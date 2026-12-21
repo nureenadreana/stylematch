@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block tajuk %}Log Masuk{% endblock %} {% block
+kandungan %}
+<div class="tengah">
+  <div class="logo-besar">StyleMatch</div>
+  <h1>Log Masuk</h1>
+  <form method="post" class="borang">
+    <label
+      >E-mel
+      <input type="email" name="emel" placeholder="nama@contoh.com" required
+    /></label>
+    <label
+      >Kata laluan <input type="password" name="kata_laluan" required
+    /></label>
+    <button type="submit">Log Masuk</button>
+  </form>
+  <p class="nt">
+    Belum ada akaun? <a href="{{ url_for('auth.daftar') }}">Daftar Akaun</a>
+  </p>
+</div>
+{% endblock %}

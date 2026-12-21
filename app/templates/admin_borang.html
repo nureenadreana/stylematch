@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block tajuk %}Borang Produk{% endblock %}
+{% block kandungan %}
+<h1>{{ 'Sunting produk' if produk else 'Tambah produk' }}</h1>
+<form method="post" class="borang" enctype="multipart/form-data">
+  <label>Nama <input type="text" name="nama" value="{{ d.nama }}" required></label>
+  <label>Kategori
+    <select name="kategori">
+      {% for k in kategori_list %}
+      <option value="{{ k.idKategori }}" {% if k.idKategori == d.kategori %}selected{% endif %}>{{ k.namaKategori }} ({{ k.jenisPakaian }})</option>
+      {% endfor %}
+    </select></label>
+  <label>Penerangan <input type="text" name="penerangan" value="{{ d.penerangan }}"></label>
+  <label>Harga (RM) <input type="number" step="0.01" name="harga" value="{{ d.harga }}" required></label>
+  <label>Warna utama <input type="text" name="warna" value="{{ d.warna }}" required></label>
+
+    <input type="hidden" name="imej" value="{{ d.imej }}">
+  <label>Imej produk (PNG, JPG atau WEBP, maksimum 2 MB)
+    <input type="file" name="fail_imej" accept=".png,.jpg,.jpeg,.webp"></label>
+    {% if d.imej %}
+    <p class="nt">Imej semasa: {{ d.imej }}</p>
+    <div class="gambar" style="width:140px;height:140px">
+        <img src="{{ url_for('static', filename='imej/' ~ d.imej) }}" alt="">
+    </div>
+    {% endif %}
+  <label>Lorong (cth. A1) <input type="text" name="lorong" value="{{ d.lorong }}" required></label>
+
+  <p><strong>Tag gaya dan majlis</strong></p>
+  {% for t in tag_list %}
+  <label class="setuju"><input type="checkbox" name="tag" value="{{ t.idTag }}"
+    {% if t.idTag in d.tag_ids %}checked{% endif %}> {{ t.namaTag }} ({{ t.jenisTag }})</label>
+  {% endfor %}
+
+  <p><strong>Stok mengikut saiz dan warna</strong> (kosongkan baris untuk membuangnya)</p>
+  <table class="jadual">
+    <tr><th>Saiz</th><th>Warna</th><th>Kuantiti</th></tr>
+    {% for s, w, q in d.stok %}
+    <tr>
+      <td><input type="text" name="saiz" value="{{ s }}" size="4"></td>
+      <td><input type="text" name="warna_stok" value="{{ w }}" size="12"></td>
+      <td><input type="text" name="kuantiti" value="{{ q }}" size="5"></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <button type="submit">Simpan</button>
+  <a href="{{ url_for('admin.senarai_produk') }}">Batal</a>
+</form>
+{% endblock %}

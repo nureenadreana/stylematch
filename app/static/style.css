@@ -1,0 +1,991 @@
+/* =========================================================
+   Tema & Pemboleh Ubah Global (:root)
+   ========================================================= */
+:root {
+  --bg: #faf7f2;
+  --w: #fff;
+  --bd: #e6ddd5;
+  --box: #f5f0eb;
+  --pk: #c2185b;
+  --ps: #f8bbd0;
+  --tx: #2b2b2b;
+  --gr: #2e7d32;
+  --rd: #d32f2f;
+  --sh: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================================================
+   Asas & Tipografi
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 6px 0 12px;
+}
+
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--pk);
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.wh {
+  height: 68px;
+  background: var(--w);
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  gap: 36px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--pk);
+  font-size: 26px;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+.menu a {
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-size: 14px;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.menu a.on {
+  background: var(--ps);
+  font-weight: 600;
+}
+
+.aksi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aksi .nama {
+  font-size: 13px;
+  color: #5b5049;
+}
+
+.aksi form {
+  margin: 0;
+}
+
+/* =========================================================
+   Butang (Gaya Moden Bulat)
+   ========================================================= */
+button,
+.btn {
+  background: var(--pk);
+  color: var(--w);
+  border: 0;
+  border-radius: 99px;
+  height: 46px;
+  padding: 0 22px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn.o,
+.wh button {
+  background: var(--w);
+  color: var(--pk);
+  border: 1.5px solid var(--pk);
+}
+
+.btn.kecil,
+.wh button {
+  height: 36px;
+  font-size: 13px;
+  padding: 0 16px;
+}
+
+/* =========================================================
+   Susun Atur Utama
+   ========================================================= */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px 50px;
+}
+
+.tengah {
+  max-width: 520px;
+  margin: 30px auto;
+}
+
+.logo-besar {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--pk);
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   Kad & Borang
+   ========================================================= */
+.kad-borang,
+.borang {
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  padding: 20px;
+  width: 100%;
+}
+
+.borang label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 11px 0 5px;
+}
+
+.borang input:not([type="checkbox"]),
+.borang select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--bd);
+  background: var(--w);
+  border-radius: 14px;
+  padding: 0 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.borang input:focus,
+.borang select:focus {
+  border-color: var(--pk);
+}
+
+.borang button[type="submit"] {
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* Tanpa !important supaya mudah di-override oleh konteks lain seperti .palet-halaman */
+.setuju,
+.borang label.setuju {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.setuju input {
+  margin-top: 3px;
+  accent-color: var(--pk);
+}
+
+.notis,
+.nt {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5b5049;
+}
+
+/* =========================================================
+   Mesej Notifikasi
+   ========================================================= */
+.mesej {
+  padding: 11px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.mesej.ralat {
+  background: #fdecea;
+  color: var(--rd);
+  border: 1px solid #f5c6c2;
+}
+
+.mesej.berjaya {
+  background: #e8f5e9;
+  color: var(--gr);
+  border: 1px solid #c8e6c9;
+}
+
+/* =========================================================
+   Laman Utama
+   ========================================================= */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.pautan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.pautan {
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  padding: 20px;
+  text-decoration: none;
+  color: var(--tx);
+  display: block;
+}
+
+.pautan b {
+  display: block;
+  margin-top: 28px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   Lencana, Harga & Tag
+   ========================================================= */
+.ada,
+.habis {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 500;
+  border-radius: 99px;
+  padding: 3px 9px;
+  color: var(--w);
+  margin: 0;
+}
+
+.ada {
+  background: var(--gr);
+}
+
+.habis {
+  background: var(--rd);
+}
+
+.harga {
+  font-weight: 700;
+  color: var(--pk);
+  margin: 4px 0;
+}
+
+.tag {
+  background: var(--box);
+  border: 1px solid var(--bd);
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-right: 4px;
+  font-size: 12px;
+}
+
+/* =========================================================
+   Katalog, Kad & Gambar
+   ========================================================= */
+.tapis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.tapis input,
+.tapis select {
+  height: 40px;
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  padding: 0 14px;
+  background: var(--w);
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.kad {
+  position: relative;
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  padding: 10px;
+  text-decoration: none;
+  color: var(--tx);
+  display: block;
+}
+
+.kad-pautan {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.kad .lencana {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  z-index: 1;
+}
+
+.kad h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 10px 4px 0;
+}
+
+.kad .harga {
+  margin: 2px 4px 6px;
+  font-size: 14px;
+}
+
+.gambar {
+  background: var(--box);
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: #8a7d75;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.gambar.besar {
+  max-width: 320px;
+  height: 240px;
+}
+
+.gambar.kecil {
+  height: 96px;
+}
+
+.gambar img {
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+}
+
+.hati {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  z-index: 1;
+  margin: 0;
+}
+
+.hati button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--w);
+  border: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   Butiran Produk, Lokasi, Profil & Gabungan
+   ========================================================= */
+.butiran {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  padding: 26px;
+}
+
+.butiran .gambar.besar {
+  max-width: none;
+  height: 380px;
+}
+
+.butiran h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.butiran .tajuk-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.butiran .harga {
+  font-size: 22px;
+}
+
+.butiran .hati {
+  position: static;
+  flex: none;
+}
+
+.saiz-baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sz {
+  min-width: 48px;
+  height: 40px;
+  border-radius: 99px;
+  border: 1px solid var(--bd);
+  background: var(--w);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  padding: 0 14px;
+}
+
+.sz small {
+  color: #8a7d75;
+  margin-left: 6px;
+  font-size: 11px;
+}
+
+.sz.off {
+  background: #eee;
+  color: #aaa;
+  text-decoration: line-through;
+}
+
+.lokasi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 11px 14px;
+  background: var(--box);
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lokasi svg {
+  flex: none;
+}
+
+.seksyen {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 18px 0 2px;
+}
+
+.baris2 {
+  flex-wrap: wrap;
+}
+
+.baris2 > label {
+  min-width: 150px;
+}
+
+.profil-kad {
+  width: 100%;
+}
+
+.gab {
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  padding: 16px;
+}
+
+.gab-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gab-item > a {
+  flex: 1;
+  text-align: center;
+}
+
+.gab-item .tambah {
+  margin-top: 28px;
+  color: var(--pk);
+}
+
+.bar {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--box);
+  margin: 6px 4px 0;
+}
+
+.bar i {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--pk);
+}
+
+/* =========================================================
+   Jadual (Gaya Moden Bulat)
+   ========================================================= */
+.skrol {
+  overflow-x: auto;
+}
+
+.jadual {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  box-shadow: var(--sh);
+  overflow: hidden;
+  font-size: 13.5px;
+}
+
+.jadual th {
+  background: var(--ps);
+  text-align: left;
+  padding: 13px 16px;
+  font-weight: 600;
+}
+
+.jadual td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--bd);
+}
+
+/* =========================================================
+   Halaman & Kad Palet Warna
+   ========================================================= */
+.palet-halaman {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+
+.palet-kepala {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.palet-kembali,
+.palet-kembali:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: #241f1c;
+  text-decoration: none;
+  border-radius: 50%;
+}
+
+.palet-kembali:hover {
+  background: #f2ece6;
+}
+
+.palet-kepala h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #241f1c;
+}
+
+.palet-nota {
+  margin: 0 0 20px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #7c726b;
+}
+
+.borang-palet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.palet-halaman .pal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--w);
+  border: 1.5px solid #efe7e0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.palet-halaman .pal:hover {
+  border-color: #dec9d2;
+}
+
+.palet-halaman .pal:has(.pal-radio:checked) {
+  border-color: var(--pk);
+  background: var(--w);
+}
+
+.palet-halaman .pal:has(.pal-radio:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.2);
+}
+
+.palet-halaman .pal-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.palet-halaman .pal-nama {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #241f1c;
+  line-height: 1.2;
+}
+
+.palet-halaman .pal-warna {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.palet-halaman .sw {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.palet-halaman .setuju {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #3d3632;
+  cursor: pointer;
+}
+
+.palet-halaman .setuju input[type="checkbox"] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  flex: 0 0 16px;
+  accent-color: var(--pk);
+  cursor: pointer;
+}
+
+.palet-aksi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.palet-btn-simpan,
+.palet-btn-langkau {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 99px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    background-color 0.15s;
+}
+
+.palet-btn-simpan {
+  color: var(--w);
+  background: var(--pk);
+  border: 1.5px solid var(--pk);
+}
+
+.palet-btn-simpan:hover {
+  opacity: 0.92;
+}
+
+.palet-btn-langkau,
+.palet-btn-langkau:visited {
+  color: var(--pk);
+  background: var(--w);
+  border: 1.5px solid var(--pk);
+}
+
+.palet-btn-langkau:hover {
+  background: #fff5f8;
+}
+
+.palet-btn-buang {
+  align-self: center;
+  margin-top: 4px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #6b625c;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.palet-btn-buang:hover {
+  color: var(--pk);
+}
+
+.palet-seksyen {
+  margin: 18px 0 16px;
+  padding-top: 16px;
+  border-top: 1px solid #efe7e0;
+}
+
+.palet-baris,
+.palet-baris:visited {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--w);
+  border: 1.5px solid var(--bd);
+  border-radius: 14px;
+  text-decoration: none;
+  color: #241f1c;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.palet-baris:hover {
+  border-color: var(--pk);
+  background: #fff9fb;
+  text-decoration: none;
+}
+
+.palet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.palet-label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #241f1c;
+}
+
+.palet-info small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #6b625c;
+}
+
+.palet-kanan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.palet-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pk);
+  background: #fce4ec;
+  border-radius: 99px;
+  line-height: 1.3;
+}
+
+.palet-pill.kosong {
+  color: #6b625c;
+  background: #f2ece6;
+  font-weight: 500;
+}
+
+.palet-anak {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #8a817c;
+}
+
+.utama-hero-sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #6b625c;
+}
+
+.utama-btn.o,
+.utama-btn.o:visited {
+  color: #c2185b;
+  background: #ffffff;
+  border: 1.5px solid #c2185b;
+}
+
+.utama-btn.o:hover {
+  background: #fff5f8;
+}
+
+.utama-grid:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+/* =========================================================
+   Responsif (Media Queries)
+   ========================================================= */
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .butiran {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .butiran .gambar.besar {
+    height: 260px;
+  }
+}
+
+@media (max-width: 720px) {
+  .wh {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  main {
+    padding: 20px 14px 40px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .palet-halaman .pal {
+    padding: 14px;
+  }
+
+  .palet-halaman .pal-warna {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 6px;
+  }
+
+  .palet-halaman .sw {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .palet-halaman .pal-warna {
+    gap: 10px 6px;
+  }
+
+  .palet-halaman .sw {
+    width: 30px;
+    height: 30px;
+  }
+}

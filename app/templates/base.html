@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block tajuk %}StyleMatch{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% set ep = request.endpoint or '' %}
+  <header class="wh">
+    <a class="logo" href="{{ url_for('main.index') }}">StyleMatch</a>
+    {% if current_user.is_authenticated %}
+    <nav class="menu">
+      <a href="{{ url_for('main.index') }}" class="{{ 'on' if ep == 'main.index' }}">Utama</a>
+      <a href="{{ url_for('katalog.katalog') }}" class="{{ 'on' if ep.startswith('katalog.') }}">Katalog</a>
+      {% if current_user.peranan == 'Pelanggan' %}
+      <a href="{{ url_for('profil.urus_profil') }}" class="{{ 'on' if ep.startswith('profil.') }}">Profil</a>
+      <a href="{{ url_for('kegemaran.senarai') }}" class="{{ 'on' if ep.startswith('kegemaran.') }}">Kegemaran</a>
+      <a href="{{ url_for('cadangan.cadangan') }}" class="{{ 'on' if ep.startswith('cadangan.') }}">Cadangan</a>
+      {% endif %}
+      {% if current_user.peranan == 'Pentadbir' %}
+      <a href="{{ url_for('auth.daftar') }}" class="{{ 'on' if ep == 'auth.daftar' }}">Daftar Pengguna</a>
+      <a href="{{ url_for('admin.senarai_produk') }}">Urus Produk</a>
+      {% endif %}
+    </nav>
+    <div class="aksi">
+      <span class="nama">{{ current_user.nama }} ({{ current_user.peranan }})</span>
+      <form method="post" action="{{ url_for('auth.log_keluar') }}"
+            onsubmit="return confirm('Adakah anda pasti mahu log keluar?');">
+        <button type="submit">Log Keluar</button>
+      </form>
+    </div>
+    {% else %}
+    <nav class="menu"></nav>
+    <div class="aksi">
+      <a class="btn kecil o" href="{{ url_for('auth.log_masuk') }}">Log Masuk</a>
+      <a class="btn kecil" href="{{ url_for('auth.daftar') }}">Daftar</a>
+    </div>
+    {% endif %}
+  </header>
+  <main>
+    {% with mesej = get_flashed_messages(with_categories=true) %}
+      {% for kategori, teks in mesej %}
+        <p class="mesej {{ kategori }}">{{ teks }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block kandungan %}{% endblock %}
+  </main>
+</body>
+</html>

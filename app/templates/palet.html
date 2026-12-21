@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block tajuk %}Palet Warna Musim{% endblock %}
+{% block kandungan %}
+<div class="palet-halaman">
+  <div class="palet-kepala">
+    <a href="{{ url_for('profil.urus_profil') }}" class="palet-kembali" aria-label="Kembali ke profil">&lsaquo;</a>
+    <h1>Palet Warna Musim</h1>
+  </div>
+
+  <p class="palet-nota">
+    Pilihan ini hanya panduan pakaian dan boleh dilangkau. Sistem tidak menganalisis warna kulit atau gambar anda.
+    Palet disimpan hanya dengan persetujuan anda.
+  </p>
+
+  <form method="post" class="borang-palet">
+    {% for m in musim_list %}
+    <label class="pal">
+      <input type="radio" name="musim" value="{{ m }}" class="pal-radio" {% if terpilih == m %}checked{% endif %}>
+      <span class="pal-nama">{{ m }}</span>
+      <span class="pal-warna">
+        {% for c in palet[m] %}
+        <span class="sw" data-warna="{{ c.hex }}" aria-label="{{ c.nama }}" title="{{ c.nama }}"></span>
+        {% endfor %}
+      </span>
+    </label>
+    {% endfor %}
+
+    <label class="setuju">
+      <input type="checkbox" name="setuju">
+      <span>Saya bersetuju pilihan ini disimpan</span>
+    </label>
+
+    <div class="palet-aksi">
+      <button type="submit" name="tindakan" value="simpan" class="palet-btn-simpan">Simpan</button>
+      <a href="{{ url_for('profil.urus_profil') }}" class="palet-btn-langkau">Langkau</a>
+    </div>
+
+    {% if terpilih %}
+    <button type="submit" name="tindakan" value="buang" class="palet-btn-buang">
+      Buang pilihan semasa ({{ terpilih }})
+    </button>
+    {% endif %}
+  </form>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".sw[data-warna]").forEach(function (el) {
+      el.style.backgroundColor = el.dataset.warna;
+    });
+  });
+</script>
+{% endblock %}
