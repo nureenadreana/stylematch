@@ -17,8 +17,6 @@ from werkzeug.utils import secure_filename
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
-# Andaian saya: format lorong ialah satu huruf + 1-2 digit (cth. A1, B12).
-# Ubah mengikut susun atur kedai anda.
 CORAK_LORONG = re.compile(r"^[A-Z][0-9]{1,2}$")
 CORAK_BULAT = re.compile(r"^[0-9]+$")
 JENIS_PAKAIAN = ("atasan", "bawahan", "dress")
