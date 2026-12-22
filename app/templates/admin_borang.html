@@ -20,7 +20,7 @@
     {% if d.imej %}
     <p class="nt">Imej semasa: {{ d.imej }}</p>
     <div class="gambar" style="width:140px;height:140px">
-        <img src="{{ url_for('static', filename='imej/' ~ d.imej) }}" alt="">
+        <img src="{{ url_for('static', filename='img/' ~ d.imej) }}" alt="">
     </div>
     {% endif %}
   <label>Lorong (cth. A1) <input type="text" name="lorong" value="{{ d.lorong }}" required></label>

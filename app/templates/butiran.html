@@ -5,7 +5,7 @@
 <p><a href="{{ url_for('katalog.katalog') }}">&larr; Kembali ke katalog</a></p>
 <div class="butiran">
   <div class="gambar besar">
-    {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">
+    {% if p.imej %}<img src="{{ url_for('static', filename='img/' ~ p.imej) }}" alt="{{ p.nama }}">
     {% else %}Tiada imej{% endif %}
   </div>
   <div>

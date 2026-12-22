@@ -3,7 +3,6 @@ from app.models import Produk, StokProduk, Kategori, Tag
 
 app = create_app()
 
-# nama produk: (fail imej, warna baharu atau None kalau kekal)
 PADANAN = {
     "Blaus Hitam": ("blaus.png", None),
     "Blaus Putih": ("kemeja.png", None),

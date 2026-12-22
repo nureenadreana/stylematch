@@ -10,7 +10,7 @@
     <span class="lencana {{ 'ada' if p.jumlah_stok > 0 else 'habis' }}">{{ 'Ada stok' if p.jumlah_stok > 0 else 'Habis stok' }}</span>
     <a class="kad-pautan" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
       <div class="gambar">
-        {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">
+        {% if p.imej %}<img src="{{ url_for('static', filename='img/' ~ p.imej) }}" alt="{{ p.nama }}">
         {% else %}Tiada imej{% endif %}
       </div>
       <h3>{{ p.nama }}</h3>

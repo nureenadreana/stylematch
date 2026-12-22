@@ -251,35 +251,215 @@ main {
 /* =========================================================
    Laman Utama
    ========================================================= */
-.hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+.utama-sapaan {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 6px 0 18px;
 }
 
-.pautan-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin-top: 18px;
-}
-
-.pautan {
+.utama-hero {
   background: var(--w);
   border: 1px solid var(--bd);
   border-radius: 20px;
   box-shadow: var(--sh);
-  padding: 20px;
-  text-decoration: none;
-  color: var(--tx);
+  padding: 20px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.utama-hero-teks {
+  max-width: 560px;
+}
+
+.utama-hero-teks h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.utama-hero-sub {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #6b625c;
+}
+
+.utama-btn {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 13.5px;
+  transition:
+    opacity 0.15s,
+    background-color 0.15s;
+}
+
+.utama-btn:hover {
+  opacity: 0.92;
+}
+
+.btn.o.utama-btn,
+.btn.o.utama-btn:visited {
+  color: var(--pk);
+  background: var(--w);
+  border: 1.5px solid var(--pk);
+}
+
+.btn.o.utama-btn:hover {
+  background: #fff5f8;
+  opacity: 1;
+}
+
+/* Nisbah 3:4 + object-position 92% potong ruang kelabu kosong di atas gambar */
+.utama-visual {
+  width: 141px;
+  height: 188px;
+  flex-shrink: 0;
+  background: #eaeaea;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.utama-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 92%;
   display: block;
 }
 
-.pautan b {
+.utama-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.utama-grid:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+.utama-kad {
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  padding: 22px 24px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--tx);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.utama-kad:hover,
+.utama-profil:hover {
+  transform: translateY(-2px);
+  border-color: #dec9d2;
+  box-shadow: 0 6px 18px rgba(194, 24, 91, 0.08);
+}
+
+.utama-kad-atas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.utama-ikon-bekas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.utama-ikon-img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
   display: block;
-  margin-top: 28px;
+}
+
+.utama-anak-panah-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.utama-kad:hover .utama-anak-panah-img {
+  transform: translate(3px, -3px);
+}
+
+.utama-kad b {
+  font-size: 17px;
   font-weight: 600;
+}
+
+.utama-profil {
+  margin-top: 16px;
+  background: var(--w);
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  box-shadow: var(--sh);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--tx);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.utama-profil-kiri {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.utama-ikon-profil-bekas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.utama-ikon-profil-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.utama-profil b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.utama-chevron {
+  color: var(--tx);
+  display: inline-flex;
+}
+
+.utama-chevron svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.utama-profil:hover .utama-chevron svg {
+  transform: translateX(3px);
 }
 
 /* =========================================================
@@ -896,28 +1076,6 @@ main {
   color: #8a817c;
 }
 
-.utama-hero-sub {
-  margin: 4px 0 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: #6b625c;
-}
-
-.utama-btn.o,
-.utama-btn.o:visited {
-  color: #c2185b;
-  background: #ffffff;
-  border: 1.5px solid #c2185b;
-}
-
-.utama-btn.o:hover {
-  background: #fff5f8;
-}
-
-.utama-grid:has(> :only-child) {
-  grid-template-columns: 1fr;
-}
-
 /* =========================================================
    Responsif (Media Queries)
    ========================================================= */
@@ -956,13 +1114,35 @@ main {
     padding: 20px 14px 40px;
   }
 
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
+  .utama-hero {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .utama-visual {
+    width: 105px;
+    height: 140px;
   }
 }
 
 @media (max-width: 520px) {
+  .utama-grid {
+    gap: 12px;
+  }
+
+  .utama-kad {
+    padding: 16px 18px;
+    min-height: 122px;
+  }
+
+  .utama-kad b {
+    font-size: 15px;
+  }
+
+  .utama-profil {
+    padding: 14px 18px;
+  }
+
   .palet-halaman .pal {
     padding: 14px;
   }

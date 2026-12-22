@@ -32,7 +32,7 @@ def simpan_imej(fail):
     if sambungan not in SAMBUNGAN_IMEJ:
         raise ValueError("Format imej mesti PNG, JPG atau WEBP.")
     nama = f"{uuid.uuid4().hex}.{sambungan}"
-    folder = os.path.join(current_app.root_path, "static", "imej")
+    folder = os.path.join(current_app.root_path, "static", "img")
     os.makedirs(folder, exist_ok=True)
     fail.save(os.path.join(folder, nama))
     return nama

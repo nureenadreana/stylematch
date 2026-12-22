@@ -46,7 +46,7 @@
           {% if not loop.first %}<b class="tambah">+</b>{% endif %}
           <a class="kad-pautan" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
             <div class="gambar kecil">
-              {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">{% else %}Tiada imej{% endif %}
+              {% if p.imej %}<img src="{{ url_for('static', filename='img/' ~ p.imej) }}" alt="{{ p.nama }}">{% else %}Tiada imej{% endif %}
             </div>
             <div style="font-size:12px;font-weight:500;margin-top:4px">{{ p.nama }}</div>
             <div class="harga" style="font-size:12.5px">RM{{ '%.0f'|format(p.harga) }}</div>
@@ -74,7 +74,7 @@
       {% set p = r.produk %}
       <a class="kad" href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}">
         <div class="gambar">
-          {% if p.imej %}<img src="{{ url_for('static', filename='imej/' ~ p.imej) }}" alt="{{ p.nama }}">{% else %}Tiada imej{% endif %}
+          {% if p.imej %}<img src="{{ url_for('static', filename='img/' ~ p.imej) }}" alt="{{ p.nama }}">{% else %}Tiada imej{% endif %}
         </div>
         <h3>{{ p.nama }}</h3>
         <p class="harga">RM{{ '%.0f'|format(p.harga) }}</p>

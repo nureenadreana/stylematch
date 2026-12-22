@@ -1,25 +1,103 @@
-{% extends "base.html" %} {% block tajuk %}Laman Utama{% endblock %} {% block
-kandungan %} {% if current_user.is_authenticated %}
-<h1>Selamat datang, {{ current_user.nama }}</h1>
-<div class="kad-borang" style="max-width:none">
-  <div class="hero">
-    <div>
-      <div style="font-weight:600;font-size:16px">Cadangan Pakaian</div>
-      <p class="nt">Cadangan pakaian dan gabungan mengikut gaya, majlis dan bajet anda.</p>
-    </div>
+{% extends "base.html" %}
+{% block tajuk %}Laman Utama{% endblock %}
+
+{% block kandungan %}
+{% if current_user.is_authenticated %}
+<h1 class="utama-sapaan">Selamat datang, {{ current_user.nama }}</h1>
+
+<!-- Kad Hero: Cadangan Pakaian -->
+<section class="utama-hero">
+  <div class="utama-hero-teks">
+    <h2>Cadangan Pakaian</h2>
+    <p class="utama-hero-sub">
+      Cadangan pakaian dan gabungan mengikut gaya, majlis dan bajet anda.
+    </p>
+
     {% if current_user.peranan == 'Pelanggan' %}
-    <a class="btn kecil" href="{{ url_for('cadangan.cadangan') }}">Mula Sekarang</a>
+    <a class="btn utama-btn" href="{{ url_for('cadangan.cadangan') }}">
+      Mula Sekarang
+    </a>
     {% else %}
-    <a class="btn kecil o" href="{{ url_for('katalog.katalog') }}">Layari Katalog</a>
+    <a class="btn o utama-btn" href="{{ url_for('katalog.katalog') }}">
+      Layari Katalog
+    </a>
     {% endif %}
   </div>
-</div>
-<div class="pautan-grid">
-  <a class="pautan" href="{{ url_for('katalog.katalog') }}"><b>Katalog</b></a>
+
+  <div class="utama-visual">
+    <img
+      src="{{ url_for('static', filename='img/hero-outfit.jpg') }}"
+      alt="Pratonton gabungan pakaian StyleMatch"
+    />
+  </div>
+</section>
+
+<!-- Grid 2 Kolum: Katalog & Kegemaran -->
+<div class="utama-grid">
+  <!-- Kad Katalog -->
+  <a class="utama-kad" href="{{ url_for('katalog.katalog') }}">
+    <div class="utama-kad-atas">
+      <div class="utama-ikon-bekas">
+        <img
+          src="{{ url_for('static', filename='img/catalogue.png') }}"
+          alt=""
+          class="utama-ikon-img"
+        />
+      </div>
+      <img
+        src="{{ url_for('static', filename='img/arrow.png') }}"
+        alt=""
+        class="utama-anak-panah-img"
+        aria-hidden="true"
+      />
+    </div>
+    <b>Katalog</b>
+  </a>
+
+  <!-- Kad Kegemaran -->
   {% if current_user.peranan == 'Pelanggan' %}
-  <a class="pautan" href="{{ url_for('profil.urus_profil') }}"><b>Profil</b></a>
+  <a class="utama-kad" href="{{ url_for('kegemaran.senarai') }}">
+    <div class="utama-kad-atas">
+      <div class="utama-ikon-bekas">
+        <img
+          src="{{ url_for('static', filename='img/heart.png') }}"
+          alt=""
+          class="utama-ikon-img"
+        />
+      </div>
+      <img
+        src="{{ url_for('static', filename='img/arrow.png') }}"
+        alt=""
+        class="utama-anak-panah-img"
+        aria-hidden="true"
+      />
+    </div>
+    <b>Kegemaran</b>
+  </a>
   {% endif %}
 </div>
+
+<!-- Bar Profil -->
+{% if current_user.peranan == 'Pelanggan' %}
+<a class="utama-profil" href="{{ url_for('profil.urus_profil') }}">
+  <span class="utama-profil-kiri">
+    <span class="utama-ikon-profil-bekas">
+      <img
+        src="{{ url_for('static', filename='img/profile.png') }}"
+        alt=""
+        class="utama-ikon-profil-img"
+      />
+    </span>
+    <b>Profil</b>
+  </span>
+  <span class="utama-chevron" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 6 15 12 9 18"></polyline>
+    </svg>
+  </span>
+</a>
+{% endif %}
+
 {% else %}
 <div class="tengah">
   <div class="logo-besar">StyleMatch</div>
@@ -30,4 +108,5 @@ kandungan %} {% if current_user.is_authenticated %}
     <a class="btn" href="{{ url_for('auth.log_masuk') }}">Log Masuk</a>
   </p>
 </div>
-{% endif %} {% endblock %}
+{% endif %}
+{% endblock %}
