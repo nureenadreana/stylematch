@@ -1,12 +1,17 @@
 {% macro hati(p, fav_ids, balik) %}
 {% if current_user.is_authenticated and current_user.peranan == 'Pelanggan' %}
 {% set fav = p.idProduk in fav_ids %}
+{% set label = 'Buang daripada kegemaran' if fav else 'Tambah ke kegemaran' %}
 <form method="post" class="hati"
       action="{{ url_for('kegemaran.buang' if fav else 'kegemaran.tambah', id_produk=p.idProduk) }}">
   <input type="hidden" name="balik" value="{{ balik }}">
-  <button type="submit" title="{{ 'Buang daripada kegemaran' if fav else 'Tambah ke kegemaran' }}">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="{{ '#C2185B' if fav else 'none' }}" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+  <button type="submit" title="{{ label }}" aria-label="{{ label }}">
+    <img
+      src="{{ url_for('static', filename='img/heart.png' if fav else 'img/outline-heart.png') }}"
+      alt=""
+      class="hati-img"
+    />
   </button>
 </form>
 {% endif %}
-{% endmacro %}s
+{% endmacro %}

@@ -593,7 +593,7 @@ main {
   position: absolute;
   right: 18px;
   top: 18px;
-  z-index: 1;
+  z-index: 2;
   margin: 0;
 }
 
@@ -607,6 +607,21 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.hati button:hover {
+  border-color: #dec9d2;
+  transform: scale(1.06);
+}
+
+.hati-img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: block;
 }
 
 /* =========================================================
