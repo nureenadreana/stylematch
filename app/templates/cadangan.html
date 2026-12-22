@@ -21,9 +21,16 @@
     <label>Bajet (RM)
       <input type="number" step="0.01" name="bajet" value="{{ nilai.bajet }}" required></label>
   </div>
-  <p class="nt">{% if profil.paletMusim %}Palet musim: {{ profil.paletMusim }}.
+    <p class="nt">
+    {% if profil.paletMusim %}Palet musim: {{ profil.paletMusim }}.
     {% else %}Palet musim tidak dipilih, jadi cadangan dijana tanpa ciri palet.{% endif %}
-    <a href="{{ url_for('profil.urus_profil') }}">Ubah profil</a></p>
+    {% if profil.ketinggian and profil.berat %}
+      Saiz berdasarkan {{ profil.ketinggian }} cm, {{ profil.berat }} kg.
+    {% else %}
+      Ketinggian/berat belum diisi (tiada cadangan saiz).
+    {% endif %}
+    <a href="{{ url_for('profil.urus_profil') }}">Ubah profil</a>
+  </p>
   <button type="submit">Dapatkan Cadangan</button>
 </form>
 

@@ -207,22 +207,42 @@ def bentuk_gabungan(berskor, bajet):
 
 
 def cadang_saiz(produk, tinggi, berat):
-    """4.3.3: pulangkan (saiz, ada_stok) atau None jika tiada cadangan."""
+    """4.3.3: pulangkan (saiz, ada_stok) atau None jika tiada data profil/carta."""
     if tinggi is None or berat is None:
         return None
-    sepadan = []
-    for c in CartaSaiz.query.filter_by(idKategori=produk.idKategori).all():
-        if None in (c.tinggiMin, c.tinggiMax, c.beratMin, c.beratMax):
-            continue
-        if float(c.tinggiMin) <= tinggi <= float(c.tinggiMax) and float(
-            c.beratMin
-        ) <= berat <= float(c.beratMax):
-            sepadan.append(c)
-    if not sepadan:
+    carta = [
+        c
+        for c in CartaSaiz.query.filter_by(idKategori=produk.idKategori).all()
+        if None not in (c.tinggiMin, c.tinggiMax, c.beratMin, c.beratMax)
+    ]
+    if not carta:
         return None
-    sepadan.sort(
-        key=lambda c: URUTAN_SAIZ.index(c.saiz) if c.saiz in URUTAN_SAIZ else 99
-    )
+
+    tinggi, berat = float(tinggi), float(berat)
+    sepadan = [
+        c
+        for c in carta
+        if float(c.tinggiMin) <= tinggi <= float(c.tinggiMax)
+        and float(c.beratMin) <= berat <= float(c.beratMax)
+    ]
+
+    if sepadan:
+        sepadan.sort(
+            key=lambda c: URUTAN_SAIZ.index(c.saiz) if c.saiz in URUTAN_SAIZ else 99
+        )
+    else:
+        # Fallback: pilih saiz paling hampir (setiap 10 cm ≈ setiap 5 kg)
+        def _jarak(c):
+            dt = (
+                max(float(c.tinggiMin) - tinggi, 0.0, tinggi - float(c.tinggiMax))
+                / 10.0
+            )
+            db = max(float(c.beratMin) - berat, 0.0, berat - float(c.beratMax)) / 5.0
+            urut = URUTAN_SAIZ.index(c.saiz) if c.saiz in URUTAN_SAIZ else 99
+            return (dt**2 + db**2, urut)
+
+        sepadan = [min(carta, key=_jarak)]
+
     ada_stok = {s.saiz for s in produk.stok if s.kuantiti > 0}
     for c in sepadan:
         if c.saiz in ada_stok:
