@@ -2,6 +2,8 @@
 {% block tajuk %}Laman Utama{% endblock %}
 
 {% block kandungan %}
+{% from "_hati.html" import hati with context %}
+
 {% if current_user.is_authenticated %}
 <h1 class="utama-sapaan">Selamat datang, {{ current_user.nama }}</h1>
 
@@ -32,71 +34,77 @@
   </div>
 </section>
 
-<!-- Grid 2 Kolum: Katalog & Kegemaran -->
-<div class="utama-grid">
-  <!-- Kad Katalog -->
-  <a class="utama-kad" href="{{ url_for('katalog.katalog') }}">
-    <div class="utama-kad-atas">
-      <div class="utama-ikon-bekas">
-        <img
-          src="{{ url_for('static', filename='img/catalogue.png') }}"
-          alt=""
-          class="utama-ikon-img"
-        />
-      </div>
-      <img
-        src="{{ url_for('static', filename='img/arrow.png') }}"
-        alt=""
-        class="utama-anak-panah-img"
-        aria-hidden="true"
-      />
-    </div>
-    <b>Katalog</b>
-  </a>
-
-  <!-- Kad Kegemaran -->
-  {% if current_user.peranan == 'Pelanggan' %}
-  <a class="utama-kad" href="{{ url_for('kegemaran.senarai') }}">
-    <div class="utama-kad-atas">
-      <div class="utama-ikon-bekas">
-        <img
-          src="{{ url_for('static', filename='img/heart.png') }}"
-          alt=""
-          class="utama-ikon-img"
-        />
-      </div>
-      <img
-        src="{{ url_for('static', filename='img/arrow.png') }}"
-        alt=""
-        class="utama-anak-panah-img"
-        aria-hidden="true"
-      />
-    </div>
-    <b>Kegemaran</b>
-  </a>
+<!-- Baris Filter Chips & Grid Produk (4x4) -->
+<section class="utama-katalog">
+  {% if kategori_list %}
+  <div class="utama-chips" role="navigation" aria-label="Tapis kategori">
+    <a
+      href="{{ url_for('main.index') }}"
+      class="utama-chip {{ 'aktif' if not id_kat else '' }}"
+    >Semua</a>
+    {% for k in kategori_list %}
+    <a
+      href="{{ url_for('main.index', kategori=k.idKategori) }}"
+      class="utama-chip {{ 'aktif' if k.idKategori == id_kat else '' }}"
+    >{{ k.namaKategori }}</a>
+    {% endfor %}
+  </div>
   {% endif %}
-</div>
 
-<!-- Bar Profil -->
-{% if current_user.peranan == 'Pelanggan' %}
-<a class="utama-profil" href="{{ url_for('profil.urus_profil') }}">
-  <span class="utama-profil-kiri">
-    <span class="utama-ikon-profil-bekas">
-      <img
-        src="{{ url_for('static', filename='img/profile.png') }}"
-        alt=""
-        class="utama-ikon-profil-img"
-      />
-    </span>
-    <b>Profil</b>
-  </span>
-  <span class="utama-chevron" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="9 6 15 12 9 18"></polyline>
-    </svg>
-  </span>
-</a>
-{% endif %}
+  {% if produk %}
+  <div class="utama-produk-grid">
+    {% for p in produk %}
+    <article class="utama-produk-kad">
+      <div class="utama-produk-imej">
+        <a
+          class="utama-produk-imej-pautan"
+          href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}"
+        >
+          {% if p.imej %}
+          <img
+            src="{{ url_for('static', filename='img/' ~ p.imej) }}"
+            alt="{{ p.nama }}"
+            loading="lazy"
+          />
+          {% else %}
+          <span class="utama-tiada-imej">Tiada imej</span>
+          {% endif %}
+        </a>
+
+        {% set nama_kat = kategori_map.get(p.idKategori) %}
+        {% if nama_kat %}
+        <span class="utama-produk-kat">{{ nama_kat }}</span>
+        {% endif %}
+
+        {{ hati(p, fav_ids, request.full_path.rstrip('?')) }}
+      </div>
+
+      <a
+        class="utama-produk-info"
+        href="{{ url_for('katalog.butiran', id_produk=p.idProduk) }}"
+      >
+        <h3>{{ p.nama }}</h3>
+        <p class="utama-produk-harga">RM {{ '%.2f'|format(p.harga) }}</p>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="utama-lihat-semua">
+    <a
+      href="{{ url_for('katalog.katalog', kategori=id_kat) if id_kat else url_for('katalog.katalog') }}"
+      class="utama-btn-semua"
+    >
+      Lihat Semua Produk <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  {% else %}
+  <p class="nt utama-kosong">
+    Tiada produk dalam kategori ini.
+    <a href="{{ url_for('main.index') }}">Lihat semua produk</a>.
+  </p>
+  {% endif %}
+</section>
 
 {% else %}
 <div class="tengah">
