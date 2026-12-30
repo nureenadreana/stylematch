@@ -10,8 +10,6 @@ KATEGORI_DATA = [
     ("Dress", "dress"),
     ("Skirt", "bawahan"),
     ("Outerwear", "luaran"),
-    ("Kasut", "kasut"),
-    ("Aksesori", "aksesori"),
 ]
 
 TAG_DATA = [
@@ -90,15 +88,6 @@ PRODUK_DATA = [
         ["formal", "kerja"],
         [("S", 3), ("M", 4), ("L", 3)],
     ),
-    (
-        "Kasut",
-        "Sandals Bertali Coklat",
-        69,
-        "coklat",
-        "F1",
-        ["kasual", "santai"],
-        [("37", 3), ("38", 5), ("39", 4)],
-    ),
     # --- Kumpulan Putih / Cream ---
     (
         "Blaus",
@@ -126,15 +115,6 @@ PRODUK_DATA = [
         "C1",
         ["elegan", "kerja"],
         [("S", 3), ("M", 5), ("L", 3)],
-    ),
-    (
-        "Kasut",
-        "Sneakers Kasual Putih",
-        99,
-        "putih",
-        "F2",
-        ["kasual", "santai"],
-        [("37", 4), ("38", 6), ("39", 4)],
     ),
     # --- Kumpulan Hitam / Kelabu ---
     (
@@ -200,16 +180,6 @@ PRODUK_DATA = [
         "E2",
         ["formal", "makan malam"],
         [("S", 2), ("M", 3), ("L", 2)],
-    ),
-    # Sengaja set 0 untuk demo lencana "Habis stok"
-    (
-        "Aksesori",
-        "Beg Tangan Mini Maroon",
-        65,
-        "maroon",
-        "F3",
-        ["elegan", "makan malam"],
-        [("Free", 0)],
     ),
 ]
 
