@@ -139,10 +139,13 @@ def _gaya_kanonik(produk):
 
 def bentuk_gabungan(berskor, bajet):
     """4.3.2: atasan + bawahan (skor ML Polyvore + bonus admin) atau dress, dalam bajet."""
+
     serasi = pasangan_serasi()
     ikut_jenis = {"atasan": [], "bawahan": [], "dress": []}
     for p, s in berskor:
-        ikut_jenis[p.kategori.jenisPakaian].append((p, s))
+        jenis = p.kategori.jenisPakaian
+        if jenis in ikut_jenis:
+            ikut_jenis[jenis].append((p, s))
 
     gabungan = []
     atasan = ikut_jenis["atasan"][:N_TERATAS]
